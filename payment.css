@@ -1,0 +1,128 @@
+/* Full-screen Center Layout */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #009ffd, #2a2a72);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Main Payment Card */
+.pay-wrap {
+  width: 100%;
+  max-width: 450px;
+}
+
+.pay-card {
+  background: #ffffffee;
+  backdrop-filter: blur(6px);
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Title */
+.pay-card h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Summary Box */
+#summary {
+  background: #f7f8fc;
+  border: 1px solid #e3e4ef;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  line-height: 1.6rem;
+}
+
+#summary p strong {
+  color: #222;
+}
+
+#summary p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Form Fields */
+label {
+  display: block;
+  margin: 10px 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.25s;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: #009ffd;
+  box-shadow: 0 0 0 3px #009ffd33;
+}
+
+/* Row for Expiry + CVV */
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.row div {
+  flex: 1;
+}
+
+/* Pay Button */
+.pay-btn {
+  width: 100%;
+  background: #009ffd;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 18px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: 0.25s;
+  font-weight: 600;
+}
+
+.pay-btn:hover {
+  background: #0079cc;
+  transform: translateY(-2px);
+}
+
+/* Mobile Friendly */
+@media(max-width: 480px) {
+  .pay-card {
+    padding: 25px;
+  }
+  .pay-card h2 {
+    font-size: 24px;
+  }
+}

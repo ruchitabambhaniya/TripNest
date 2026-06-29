@@ -1,0 +1,337 @@
+/* exploreindia-advanced.css
+   Full-featured Explore India page: modal, gallery, slider, video bg, planner form, map, dark mode.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg:#f5f7fb;
+  --card:#fff;
+  --muted:#6b7280;
+  --accent:#ff5722;
+  --accent-2:#1e3c72;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Poppins,system-ui,Segoe UI,Arial;
+  background:var(--bg);
+  color:#071022;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* DARK MODE */
+body.dark{
+  --bg:#071022;
+  --card:#0f1724;
+  --muted:#9aa4b2;
+  --accent-2:#7dd3fc;
+  background:#071022;
+  color:#e6eef6;
+}
+
+/* HERO + VIDEO */
+.hero{
+  position:relative;
+  height:60vh;
+  min-height:420px;
+  overflow:hidden;
+}
+
+.bg-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(0.6);
+}
+
+.hero-overlay{
+  position:relative;
+  width:100%;
+  height:100%;
+  padding:20px;
+  background:linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0.75));
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:#fff;
+  font-weight:600;
+}
+
+.brand{
+  font-size:28px;
+  letter-spacing:1px;
+}
+.brand span{ color:var(--accent); }
+
+.controls{
+  display:flex;
+  gap:10px;
+}
+
+.icon-btn{
+  background:#ffffff30;
+  border:none;
+  color:#fff;
+  font-size:18px;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  backdrop-filter:blur(4px);
+}
+
+.plan-btn{
+  padding:8px 14px;
+  background:var(--accent);
+  border:none;
+  color:#fff;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.2s;
+}
+.plan-btn:hover{opacity:0.85;}
+
+.hero-content{
+  color:#fff;
+  max-width:650px;
+}
+
+.hero-content h1{
+  font-size:44px;
+  margin-bottom:10px;
+}
+
+.search-row{
+  margin-top:20px;
+  display:flex;
+  gap:10px;
+}
+.search-row input, .search-row select{
+  width:50%;
+  padding:10px 12px;
+  border-radius:6px;
+  border:none;
+  font-size:15px;
+}
+
+/* DESTINATION GRID */
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+  padding:40px 0;
+}
+
+.destinations{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 10px rgba(0,0,0,0.12);
+  transition:transform 0.25s;
+}
+.card:hover{ transform:scale(1.04); }
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.card-body{
+  padding:15px;
+}
+
+.card-body h3{
+  margin:0 0 6px;
+}
+
+.card-actions{
+  display:flex;
+  gap:8px;
+  padding-top:10px;
+}
+
+.btn{
+  padding:8px 12px;
+  border:none;
+  background:var(--accent-2);
+  color:#fff;
+  border-radius:6px;
+  cursor:pointer;
+}
+.btn.view{ background:var(--accent); }
+.btn.map{ background:#2a6f97; }
+.btn.primary{
+  background:var(--accent);
+}
+
+/* MAP SECTION */
+.map-section{
+  margin-top:60px;
+}
+#map{
+  width:100%;
+  height:350px;
+  border-radius:12px;
+  margin-top:12px;
+  overflow:hidden;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:#00000080;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:30;
+}
+
+.modal-panel{
+  background:var(--card);
+  border-radius:14px;
+  width:90%;
+  max-width:900px;
+  padding:20px;
+  animation:fadeIn 0.3s ease;
+}
+
+.modal-close{
+  background:none;
+  border:none;
+  font-size:22px;
+  float:right;
+  cursor:pointer;
+}
+
+.modal-grid{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* GALLERY */
+.gallery{
+  flex:1 1 300px;
+  position:relative;
+}
+.gallery-slider{
+  position:relative;
+  width:100%;
+  height:280px;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity 0.4s;
+}
+.slide.active{ opacity:1; }
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.gallery-controls{
+  display:flex;
+  justify-content:space-between;
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  padding:0 10px;
+}
+
+.details-panel{
+  flex:1 1 260px;
+}
+
+.meta-row{
+  margin:15px 0;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.modal-actions{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+/* PLANNER (slide-over panel) */
+.planner{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#00000060;
+  z-index:35;
+}
+
+.planner-panel{
+  position:absolute;
+  right:0;
+  top:0;
+  width:340px;
+  height:100%;
+  background:var(--card);
+  padding:20px;
+  box-shadow:-4px 0 14px rgba(0,0,0,0.22);
+  overflow-y:auto;
+}
+
+.planner-close{
+  border:none;
+  background:none;
+  font-size:22px;
+  cursor:pointer;
+  float:right;
+}
+
+.step{
+  margin-top:30px;
+}
+
+.step input, .step select{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+.nav-row{
+  display:flex;
+  justify-content:space-between;
+  margin-top:20px;
+}
+
+#planConfirmation{
+  text-align:left;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1;transform:scale(1)}
+}

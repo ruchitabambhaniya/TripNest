@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Payment — TravelGo</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+  <div class="pay-wrap">
+    <div class="pay-card">
+      <h2>Confirm & Pay</h2>
+      <!-- <div id="summary"></div> -->
+
+      <form id="payForm">
+        <label>Cardholder</label><input id="cardName" type="text" inputmode="character" required>
+        <label>Card Number</label><input id="cardNumber" maxlength="9" inputmode="numeric" required>
+        <div class="row">
+          <div><label>Expiry (MM/YY)</label><input id="expiry" maxlength="5" required></div>
+          <div><label>CVV</label><input id="cvv" maxlength="3" required></div>
+        </div>
+        <button type="submit" class="pay-btn">Pay Now</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+  // load booking data from sessionStorage
+  const booking = JSON.parse(sessionStorage.getItem('booking') || sessionStorage.getItem('preselect') || '{}');
+  const summary = document.getElementById('summary');
+
+  // if (booking && booking.vehicleName){
+  //   const total = booking.total ?? (booking.pricePerDay ? booking.pricePerDay : 0);
+  //   summary.innerHTML = `<p><strong>Vehicle:</strong> ${booking.vehicleName}</p>
+  //     <p><strong>Price:</strong> ₹${booking.pricePerDay ?? booking.price}/day</p>
+  //     <p><strong>Days:</strong> ${booking.days ?? 1}</p>
+  //     <p><strong>Total:</strong> ₹${booking.total ?? total}</p>`;
+  // } else {
+  //   summary.innerHTML = '<p>No booking found. Go back and select a vehicle.</p>';
+  // }
+
+  document.getElementById('payForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    // very simple validation
+    const cn = document.getElementById('cardNumber').value.replace(/\s+/g,'');
+    if (!/^\d{9}$/.test(cn)) return alert('Card number must be 16 digits');
+    const cvv = document.getElementById('cvv').value;
+    if (!/^\d{3}$/.test(cvv)) return alert('CVV must be 3 digits');
+
+    // simulate success
+    // store last payment minimal info
+    sessionStorage.setItem('payment_success', '1');
+    window.location.href = 'success.html';
+  });
+</script>
+</body>
+</html>

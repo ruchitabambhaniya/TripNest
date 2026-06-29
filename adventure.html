@@ -1,0 +1,138 @@
+<!-- adventure.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Tours</title>
+    <link rel="stylesheet" href="adventure.css">
+</head>
+
+<body>
+    <!-- NAVBAR WITH HAMBURGER -->
+    <header class="navbar">
+        <h1 class="logo">AdventureZone</h1>
+        <nav class="nav-links" id="navLinks">
+            <ul>
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="adventure.html" class="active">Adventure</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero fade-in">
+        <h2>Find Your Next Adventure</h2>
+        <p>Explore trekking, rafting, camping, wildlife and many more thrilling experiences.</p>
+    </section>
+
+    <!-- ADVENTURE GRID -->
+    <section class="adventure-grid slide-up">
+
+        <div class="card zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTte3xMb34T-v0FgA0fE2jcPk7eIqKkAM5fPw&s"
+                alt="Trekking">
+            <h3>Trekking</h3>
+            <p>Himalayan treks with professional guides and safe routes.</p>
+            <a class="detail-btn" href="adventure-details.html?name=Trekking">Adventure Details</a>
+        </div>
+
+        <div class="card zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdEkkSWjA8g8rEuzlHLaDDzV_vpAsU-ooT2Q&s"
+                alt="Rafting">
+            <h3>River Rafting</h3>
+            <p>High-speed rapids with full safety gear.</p>
+            <a class="detail-btn" href="adventure-details.html?name=Rafting">Adventure Details</a>
+        </div>
+
+        <div class="card zoom">
+            <img src="https://media.istockphoto.com/id/2043169083/photo/campsite-on-lake-in-northern-minnesota-with-campfire-at-sunset.jpg?s=612x612&w=0&k=20&c=KrPnr6-43LWm5dES-VxGnpQpGShiUAA8JIKbNVBUq9E="
+                alt="Camping">
+            <h3>Camping</h3>
+            <p>Forest and lakeside camping spots.</p>
+            <a class="detail-btn" href="adventure-details.html?name=Camping">Adventure Details</a>
+        </div>
+
+        <div class="card zoom">
+            <img src="https://vardhmanvacations.com/blog/wp-content/uploads/2025/02/tiger-safari-in-india.jpg"
+                alt="Safari">
+            <h3>Wildlife Safari</h3>
+            <p>Explore national parks with trackers.</p>
+            <a class="detail-btn" href="adventure-details.html?name=Safari">Adventure Details</a>
+        </div>
+
+    </section>
+
+    <!-- ADVENTURE DETAILS POPUP -->
+    <div class="details-popup" id="detailsPopup">
+        <div class="details-box slide-up">
+            <span class="close-btn" onclick="closeDetails()">✖</span>
+            <h2 id="detailsTitle"></h2>
+            <p>Here you will see complete details, itinerary, difficulty level, duration, cost and more.</p>
+        </div>
+    </div>
+
+    <!-- BOOKING POPUP
+    <div class="booking-popup" id="bookingPopup">
+        <div class="booking-box fade-in">
+            <span class="close-btn" onclick="closeBooking()">✖</span>
+            <h2>Book Adventure</h2>
+            <form>
+                <label>Adventure Name</label>
+                <input id="bookingAdventure" readonly>
+
+                <label>Your Name</label>
+                <input type="text" required>
+
+                <label>Email</label>
+                <input type="email" required>
+
+                <label>Date</label>
+                <input type="date" required>
+
+                <button class="submit-btn">Confirm Booking</button>
+            </form>
+        </div>
+    </div> -->
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // DARK MODE
+        const toggle = document.querySelector('.theme-toggle');
+        toggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            toggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+        });
+
+        // HAMBURGER MENU
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+        });
+
+        // DETAILS POPUP
+        function openDetails(name) {
+            document.getElementById('detailsTitle').textContent = name;
+            document.getElementById('detailsPopup').style.display = 'flex';
+        }
+        function closeDetails() {
+            document.getElementById('detailsPopup').style.display = 'none';
+        }
+
+        // BOOKING POPUP
+        function openBooking(name) {
+            document.getElementById('bookingAdventure').value = name;
+            document.getElementById('bookingPopup').style.display = 'flex';
+        }
+        function closeBooking() {
+            document.getElementById('bookingPopup').style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>

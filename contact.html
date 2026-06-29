@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Travel Company</title>
+    <link rel="stylesheet" href="contact.css">
+    <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+
+    <header class="header">
+        <h1 class="title">Contact <span>Us</span></h1>
+        <p class="subtitle">We’re here to help you plan your perfect journey.</p>
+    </header>
+
+    <section class="container">
+
+        <div class="contact-box">
+
+            <!-- Left Info Side -->
+            <div class="info-side" data-animate="slide-left">
+                <h2>Get in Touch</h2>
+
+                <p><i class="fas fa-phone"></i> +91 9106332551</p>
+                <p><i class="fas fa-envelope"></i> itz.rutzzzz369@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Vadodara, Gujarat, India</p>
+
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+
+                <!-- Map -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3681.077072351424!2d72.52932457512351!3d23.057287779144164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e84d76816a3ef%3A0xbee3e3e42f6ef0d0!2sAhmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1700000000000"
+                    allowfullscreen="" loading="lazy" class="map">
+                </iframe>
+            </div>
+
+            <!-- Right Form Side -->
+            <form class="form-side" data-animate="slide-right">
+
+                <h2>Send Message</h2>
+
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="text" placeholder="Subject" required>
+
+                <textarea placeholder="Write your message..." required></textarea>
+
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+
+    </section>
+
+    <script>
+        // Dark Mode
+        const toggle = document.getElementById("themeToggle");
+        toggle.onclick = () => {
+            document.body.classList.toggle("dark");
+        };
+
+        // Simple scroll animation
+        const animateElements = document.querySelectorAll("[data-animate]");
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add("animated");
+                }
+            });
+        });
+
+        animateElements.forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

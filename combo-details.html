@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Combo Package Details — AdventureTravel</title>
+
+  <!-- AOS (scroll animations) -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="combo-details.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="brand">AdventureTravel</div>
+    
+    <div class="controls">
+      <button id="darkToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+
+      <div class="sort-wrap">
+        <label for="sortSelect">Sort:</label>
+        <select id="sortSelect" aria-label="Sort packages">
+          <option value="default">Recommended</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating-desc">Rating: High → Low</option>
+          <option value="rating-asc">Rating: Low → High</option>
+        </select>
+      </div>
+
+      <button class="back-btn" onclick="location.href='combo.html'">Back</button>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="hero" data-aos="fade-down">
+    <h1>Goa Hotel + Beach Tour Combo</h1>
+    <p>3 Nights premium hotel stay + curated sightseeing. Below is the full itinerary, hotel info and inclusions.</p>
+  </section>
+
+  <!-- DETAILS + ITINERARY -->
+  <main class="container">
+
+    <article class="details-card" data-aos="fade-up">
+      <div class="left">
+        <img src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg" alt="Goa combo hotel" />
+      </div>
+
+      <div class="right">
+        <h2>Package Summary</h2>
+        <p class="summary">3 Nights • Premium Beachside Hotel • Breakfast included • Transfers • Sightseeing</p>
+
+        <div class="meta">
+          <div><strong>Price:</strong> <span class="price">₹18,499</span></div>
+          <div><strong>Rating:</strong> <span class="rating">4.6</span> / 5</div>
+          <div><strong>Duration:</strong> 3 Nights / 4 Days</div>
+        </div>
+
+        <h3>Hotel Info</h3>
+        <p>SeaView Resort — 4 ⭐ hotel with private balconies, pool and beach access. Free Wifi, breakfast included, family rooms available.</p>
+
+        <h3>What's Included</h3>
+        <ul class="inclusions">
+          <li>3 nights accommodation (double/twin)</li>
+          <li>Daily breakfast</li>
+          <li>Airport transfers</li>
+          <li>North & South Goa sightseeing (private coach)</li>
+          <li>1 guided sunset cruise</li>
+        </ul>
+
+        <div class="actions">
+          <button class="primary" onclick="openBookingPopup('Goa Hotel + Beach Tour', 18499)">Book Now</button>
+          <button class="secondary" onclick="downloadItinerary()">Download Itinerary (PDF)</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- SIMILAR PACKAGES (sortable list) -->
+    <section class="similar" data-aos="fade-up">
+      <h3>Other Combo Packages</h3>
+
+      <div id="packagesList" class="packages-list">
+        <!-- Each .combo-item has data-price (number) and data-rating (number) used for sorting -->
+        <div class="combo-item" data-price="22999" data-rating="4.5" data-aos="zoom-in">
+          <img src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg" alt="Manali Resort">
+          <div class="info">
+            <h4>Manali Resort + Snow Tour</h4>
+            <p>4 Nights • Resort stay + Solang Valley activities</p>
+          </div>
+          <div class="meta">
+            <div class="p">₹22,999</div>
+            <div class="r">★ 4.5</div>
+            <button onclick="openDetails('Manali Resort + Snow Tour', 22999, 4.5)">Details</button>
+            <button class="book" onclick="openBookingPopup('Manali Resort + Snow Tour', 22999)">Book</button>
+          </div>
+        </div>
+
+        <div class="combo-item" data-price="28999" data-rating="4.7" data-aos="zoom-in">
+          <img src="https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg" alt="Kerala backwater">
+          <div class="info">
+            <h4>Kerala Backwater Hotel + Houseboat</h4>
+            <p>2 Nights villa + 1 night houseboat • Alleppey & Munnar</p>
+          </div>
+          <div class="meta">
+            <div class="p">₹28,999</div>
+            <div class="r">★ 4.7</div>
+            <button onclick="openDetails('Kerala Backwater Hotel + Houseboat', 28999, 4.7)">Details</button>
+            <button class="book" onclick="openBookingPopup('Kerala Backwater Hotel + Houseboat', 28999)">Book</button>
+          </div>
+        </div>
+
+        <div class="combo-item" data-price="57499" data-rating="4.8" data-aos="zoom-in">
+          <img src="https://images.pexels.com/photos/21014/pexels-photo.jpg" alt="Dubai combo">
+          <div class="info">
+            <h4>Dubai Hotel + Desert Safari</h4>
+            <p>4 Nights • Hotel + Desert Safari & city tour</p>
+          </div>
+          <div class="meta">
+            <div class="p">₹57,499</div>
+            <div class="r">★ 4.8</div>
+            <button onclick="openDetails('Dubai Hotel + Desert Safari', 57499, 4.8)">Details</button>
+            <button class="book" onclick="openBookingPopup('Dubai Hotel + Desert Safari', 57499)">Book</button>
+          </div>
+        </div>
+
+        <div class="combo-item" data-price="39999" data-rating="4.4" data-aos="zoom-in">
+          <img src="https://images.pexels.com/photos/346885/pexels-photo-346885.jpeg" alt="Andaman">
+          <div class="info">
+            <h4>Andaman Resort + Scuba Package</h4>
+            <p>3 Nights • Resort + Scuba intro session</p>
+          </div>
+          <div class="meta">
+            <div class="p">₹39,999</div>
+            <div class="r">★ 4.4</div>
+            <button onclick="openDetails('Andaman Resort + Scuba', 39999, 4.4)">Details</button>
+            <button class="book" onclick="openBookingPopup('Andaman Resort + Scuba', 39999)">Book</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOOKING POPUP (modal) -->
+  <div id="bookingModal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <button class="close" aria-label="Close booking" onclick="closeBookingPopup()">✖</button>
+      <h3 id="modalTitle">Book Package</h3>
+
+      <form id="bookingForm" novalidate>
+        <label>Package</label>
+        <input id="pkgName" type="text" readonly>
+
+        <label>Price (INR)</label>
+        <input id="pkgPrice" type="text" readonly>
+
+        <label>Your full name</label>
+        <input id="userName" type="text" placeholder="Enter full name" required>
+
+        <label>Email</label>
+        <input id="userEmail" type="email" placeholder="you@example.com" required>
+
+        <label>Travel date</label>
+        <input id="travelDate" type="date" required>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeBookingPopup()">Cancel</button>
+          <button type="submit" class="btn-primary">Proceed to Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AOS + Page JS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 700, once: true });
+
+    // DARK MODE (persist)
+    const darkToggle = document.getElementById('darkToggle');
+    const body = document.body;
+    const stored = localStorage.getItem('at_dark_mode');
+    if (stored === '1') body.classList.add('dark');
+
+    function updateDarkIcon() {
+      darkToggle.textContent = body.classList.contains('dark') ? '☀️' : '🌙';
+    }
+    updateDarkIcon();
+
+    darkToggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      localStorage.setItem('at_dark_mode', body.classList.contains('dark') ? '1' : '0');
+      updateDarkIcon();
+    });
+
+    // Open package details (simple alert for demo - can be expanded)
+    function openDetails(name, price, rating) {
+      // In a real app you'd navigate to a dedicated details page.
+      alert(name + "\\nPrice: ₹" + price + "\\nRating: " + rating + "★");
+    }
+
+    // BOOKING POPUP HANDLERS
+    const bookingModal = document.getElementById('bookingModal');
+    const pkgNameInput = document.getElementById('pkgName');
+    const pkgPriceInput = document.getElementById('pkgPrice');
+    const bookingForm = document.getElementById('bookingForm');
+
+    function openBookingPopup(name, price) {
+      pkgNameInput.value = name;
+      pkgPriceInput.value = '₹' + Number(price).toLocaleString('en-IN');
+      bookingModal.style.display = 'flex';
+      bookingModal.setAttribute('aria-hidden', 'false');
+      document.getElementById('userName').focus();
+    }
+
+    function closeBookingPopup() {
+      bookingModal.style.display = 'none';
+      bookingModal.setAttribute('aria-hidden', 'true');
+      bookingForm.reset();
+    }
+
+    // Booking form validation & redirect to payment
+    bookingForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      const date = document.getElementById('travelDate').value;
+
+      if (name.length < 3) { alert('Please enter your name (min 3 characters).'); return; }
+      if (!/\S+@\S+\.\S+/.test(email)) { alert('Please enter a valid email.'); return; }
+      if (!date) { alert('Please choose a travel date.'); return; }
+
+      // Save booking to session for demonstration (simple approach)
+      sessionStorage.setItem('booking_name', pkgNameInput.value);
+      sessionStorage.setItem('booking_price', pkgPriceInput.value);
+      sessionStorage.setItem('customer_name', name);
+      sessionStorage.setItem('customer_email', email);
+      sessionStorage.setItem('travel_date', date);
+
+      // Close modal and redirect to payment (payment.html should read sessionStorage if needed)
+      closeBookingPopup();
+      window.location.href = 'payment.html';
+    });
+
+    // SORTING: reorder .combo-item inside #packagesList
+    const sortSelect = document.getElementById('sortSelect');
+    sortSelect.addEventListener('change', function() {
+      const list = document.getElementById('packagesList');
+      const items = Array.from(list.querySelectorAll('.combo-item'));
+      const val = this.value;
+
+      let sorted;
+      if (val === 'price-asc') {
+        sorted = items.sort((a,b) => Number(a.dataset.price) - Number(b.dataset.price));
+      } else if (val === 'price-desc') {
+        sorted = items.sort((a,b) => Number(b.dataset.price) - Number(a.dataset.price));
+      } else if (val === 'rating-desc') {
+        sorted = items.sort((a,b) => Number(b.dataset.rating) - Number(a.dataset.rating));
+      } else if (val === 'rating-asc') {
+        sorted = items.sort((a,b) => Number(a.dataset.rating) - Number(b.dataset.rating));
+      } else {
+        // default ordering — keep as is (you could store initial order)
+        sorted = items;
+      }
+
+      // Re-append sorted items
+      sorted.forEach(it => list.appendChild(it));
+      AOS.refresh(); // refresh AOS to recalculate positions
+    });
+
+    // Download itinerary (simple text -> file)
+    function downloadItinerary() {
+      const itinerary = [
+        'Day 1: Arrival, hotel check-in, leisure & beach walk.',
+        'Day 2: North Goa sightseeing (Fort Aguada, Calangute), sunset cruise.',
+        'Day 3: South Goa tour (Colva, Palolem), local market visit.',
+        'Day 4: Check-out & departure.'
+      ].join('\\n');
+
+      const blob = new Blob([itinerary], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Goa-Itinerary.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+  </script>
+</body>
+</html>

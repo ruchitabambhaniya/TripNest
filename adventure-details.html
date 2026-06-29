@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Details</title>
+    <link rel="stylesheet" href="adventure-details.css">
+</head>
+
+<body>
+
+    <!-- HEADER IMAGE -->
+    <header class="banner">
+        <h1 id="adventureName">Your Adventure</h1>
+    </header>
+
+    <div class="details-container">
+
+        <!-- DESCRIPTION -->
+        <section class="description-box">
+            <h2>Overview</h2>
+            <p id="adventureDescription">
+                This adventure gives you an unforgettable experience. Enjoy breathtaking landscapes, thrilling moments,
+                and a journey you will never forget.
+            </p>
+        </section>
+
+        <!-- PRICE -->
+        <section class="price-box">
+            <h2>Price</h2>
+            <p class="price" id="adventurePrice">₹4,999 per person</p>
+        </section>
+
+        <!-- INCLUDED -->
+        <section class="include-box">
+            <h2>Included</h2>
+            <ul>
+                <li>✔ Professional Guide</li>
+                <li>✔ Safety Gear</li>
+                <li>✔ Photos & Videos</li>
+                <li>✔ Refreshments</li>
+            </ul>
+        </section>
+
+        <!-- NOT INCLUDED -->
+        <section class="exclude-box">
+            <h2>Not Included</h2>
+            <ul>
+                <li>✘ Travel Insurance</li>
+                <li>✘ Transport to Starting Point</li>
+            </ul>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-box">
+            <h2>FAQ</h2>
+
+            <details>
+                <summary>Is this adventure safe?</summary>
+                <p>Yes, it is 100% safe with professional guides and certified equipment.</p>
+            </details>
+
+            <details>
+                <summary>What should I bring?</summary>
+                <p>Comfortable clothes, shoes, water bottle, and ID.</p>
+            </details>
+
+            <details>
+                <summary>Can beginners join?</summary>
+                <p>Absolutely! No prior experience required.</p>
+            </details>
+        </section>
+
+        <!-- BOOK BUTTON -->
+        <button class="book-btn" onclick="openBooking()">Book Now</button>
+
+    </div>
+
+    <!-- BOOKING POPUP -->
+    <div class="booking-popup" id="bookingPopup">
+        <div class="booking-box">
+            <span class="close-btn" onclick="closeBooking()">✖</span>
+            <h2>Complete Your Booking</h2>
+
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email">
+            <input type="number" placeholder="Number of People">
+            <button onclick="bookingSuccess()">Confirm Booking</button>
+        </div>
+    </div>
+
+    <!-- SUCCESS POPUP -->
+    <div class="success-popup" id="successPopup">
+        <div class="success-box">
+            <h2>🎉 Booking Successful!</h2>
+            <p>Your adventure is confirmed. Get ready for an unforgettable experience!</p>
+            <button onclick="closeSuccess()">Okay!</button>
+        </div>
+    </div>
+
+<script>
+    function openBooking() {
+        document.getElementById("bookingPopup").style.display = "flex";
+    }
+
+    function closeBooking() {
+        document.getElementById("bookingPopup").style.display = "none";
+    }
+
+    function bookingSuccess() {
+        document.getElementById("bookingPopup").style.display = "none";
+        document.getElementById("successPopup").style.display = "flex";
+    }
+
+    function closeSuccess() {
+        document.getElementById("successPopup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

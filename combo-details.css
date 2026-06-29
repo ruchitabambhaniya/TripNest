@@ -1,0 +1,127 @@
+/* combo-details.css - Styles + dark mode support */
+
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #64748b;
+  --accent: #1e3c72;
+  --accent-2: #00e676;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, Poppins, system-ui, Arial;
+  background: var(--bg);
+  color:#0b1220;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* DARK MODE */
+body.dark{
+  --bg: #071022;
+  --card: #0f1724;
+  --muted: #9aa4b2;
+  --accent: #7dd3fc;
+  --accent-2: #22c55e;
+  background: #071022;
+  color: #e6eef6;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 22px;
+  background: linear-gradient(90deg,var(--accent), #234f8a);
+  color:#fff;
+}
+.brand{font-weight:700;font-size:18px}
+.controls{display:flex;gap:12px;align-items:center}
+.icon-btn{
+  background:transparent;border:none;color:inherit;font-size:18px;cursor:pointer;padding:6px 8px;border-radius:8px;
+}
+.back-btn{background:transparent;border:1px solid rgba(255,255,255,0.15);color:white;padding:8px 12px;border-radius:8px;cursor:pointer}
+
+/* HERO */
+.hero{
+  padding:36px 20px;
+  text-align:center;
+  color:white;
+  background: linear-gradient(180deg, rgba(0,0,0,0.06), transparent);
+}
+.hero h1{margin:0;font-size:28px}
+.hero p{margin-top:8px;color:rgba(255,255,255,0.9)}
+
+/* LAYOUT */
+.container{max-width:1100px;margin:26px auto;padding:0 16px}
+.details-card{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:20px;
+  background:var(--card);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(2,6,23,0.08);
+  padding:18px;
+}
+.details-card .left img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.right h2{margin-top:0}
+.summary{font-weight:600;color:var(--muted)}
+.meta{display:flex;gap:18px;margin:12px 0;color:var(--muted)}
+.inclusions{margin:8px 0 16px;padding-left:18px;color:var(--muted)}
+
+/* ACTIONS */
+.actions{display:flex;gap:12px}
+.primary{background:var(--accent);color:white;padding:10px 14px;border:none;border-radius:10px;cursor:pointer}
+.secondary{background:transparent;border:1px solid rgba(0,0,0,0.08);padding:10px 14px;border-radius:10px;cursor:pointer}
+body.dark .secondary{border:1px solid rgba(255,255,255,0.06)}
+
+/* SIMILAR PACKAGES */
+.similar{margin-top:26px}
+.packages-list{display:grid;gap:14px}
+.combo-item{
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--card);
+  box-shadow:0 8px 20px rgba(2,6,23,0.04);
+}
+.combo-item img{width:130px;height:80px;object-fit:cover;border-radius:8px}
+.combo-item .info{flex:1}
+.combo-item .meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.combo-item .meta .p{font-weight:700;color:var(--accent)}
+.combo-item .meta .r{color:goldenrod}
+.combo-item button{padding:8px 10px;border-radius:8px;border:none;cursor:pointer}
+.combo-item button.book{background:var(--accent);color:white}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);z-index:60;
+}
+.modal-panel{
+  width:100%;max-width:520px;background:var(--card);border-radius:12px;padding:18px;position:relative;
+  box-shadow:0 25px 60px rgba(2,6,23,0.5);
+}
+.modal .close{position:absolute;right:12px;top:10px;background:transparent;border:none;font-size:18px;cursor:pointer}
+.modal-panel form{display:grid;gap:10px}
+.modal-panel label{font-size:13px;color:var(--muted)}
+.modal-panel input{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent}
+.modal-panel .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.btn-cancel{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px 12px;border-radius:8px;cursor:pointer}
+.btn-primary{background:var(--accent);color:white;padding:8px 14px;border:none;border-radius:8px;cursor:pointer}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .details-card{grid-template-columns:1fr; padding:12px}
+  .combo-item{flex-direction:column;align-items:flex-start}
+  .combo-item .meta{align-self:stretch;flex-direction:row;justify-content:space-between;width:100%}
+}
+
+/* SMALLER */
+@media (max-width:480px){
+  .hero h1{font-size:20px}
+  .modal-panel{padding:14px}
+}
+
+/* AOS tweaks (so animations feel smooth) */
+[data-aos]{will-change:transform,opacity}

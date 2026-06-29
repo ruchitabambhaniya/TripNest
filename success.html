@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Success</title>
+<style>
+  body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);font-family:Poppins,system-ui;color:#fff}
+  .box{text-align:center}
+  .check{width:110px;height:110px;border-radius:50%;border:6px solid #00e676;display:inline-block;position:relative;animation:pop .4s ease}
+  .check:after{content:'';position:absolute;left:29px;top:14px;width:25px;height:60px;border-right:6px solid #00e676;border-bottom:6px solid #00e676;transform:rotate(45deg);opacity:0;animation:draw .6s .2s forwards}
+  @keyframes draw{to{opacity:1}}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  h1{margin:18px 0 6px}
+  a{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:8px;background:#00e676;color:#000;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="check"></div>
+    <h1>Payment Successful</h1>
+    <p>Have a Good Day.</p>
+    <a href="index.html">Go Home</a>
+  </div>
+</body>
+</html>

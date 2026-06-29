@@ -1,0 +1,164 @@
+/* ---------- GLOBAL ---------- */
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: #f4f6f9;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #1e3c72;
+    color: white;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+}
+
+nav a.active,
+nav a:hover {
+    color: #00e676;
+}
+
+/* Hamburger menu */
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    nav ul {
+        position: absolute;
+        right: 0;
+        top: 70px;
+        width: 200px;
+        display: none;
+        flex-direction: column;
+        background: #1e3c72;
+        padding: 20px;
+    }
+
+    nav.open ul {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+/* ---------- HERO ---------- */
+.hero {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 60px 20px;
+    text-align: center;
+    color: white;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* ---------- COMBO GRID ---------- */
+.combo-grid {
+    display: grid;
+    padding: 40px;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.combo-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: transform .3s ease, box-shadow .3s ease;
+    animation: fade 0.9s ease;
+}
+
+.combo-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.combo-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.25);
+}
+
+.combo-card .content {
+    padding: 20px;
+}
+
+.combo-card h3 {
+    margin: 0 0 10px;
+}
+
+.combo-card ul {
+    padding: 0;
+    list-style: none;
+}
+
+.combo-card ul li {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 6px;
+}
+
+.price {
+    font-size: 17px;
+    margin: 15px 0;
+    color: #1e3c72;
+    font-weight: bold;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #1e3c72;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #00e676;
+    color: black;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #1e1e1e;
+    color: white;
+    margin-top: 40px;
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

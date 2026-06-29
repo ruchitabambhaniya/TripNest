@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package Details</title>
+    <link rel="stylesheet" href="detail.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1 class="logo">AdventureTravel</h1>
+        <a href="packages.html" class="back-btn">← Back</a>
+    </header>
+
+    <section class="details-container">
+
+        <!-- Gallery Slider -->
+        <div class="gallery-slider">
+            <div class="slides" id="slides"></div>
+
+            <span class="prev" onclick="changeSlide(-1)">❮</span>
+            <span class="next" onclick="changeSlide(1)">❯</span>
+        </div>
+
+        <div class="details-content">
+            <h2 id="package-title"></h2>
+            <p id="package-duration" class="duration"></p>
+
+            <h3>Package Description</h3>
+            <p id="package-description"></p>
+
+            <h3>Inclusions</h3>
+            <ul id="package-inclusions"></ul>
+
+            <h3>Price Breakdown</h3>
+            <ul id="package-prices"></ul>
+
+            <h3>Itinerary</h3>
+            <ul id="package-itinerary"></ul>
+
+            <button class="book-btn" onclick="window.location.href='booking.html'">Book Now</button>
+        </div>
+    </section>
+
+    <!-- Similar Packages -->
+    <section class="similar-section">
+        <h2>Similar Packages</h2>
+        <div class="similar-grid" id="similar-grid"></div>
+    </section>
+
+    <script>
+        /* ==============================
+           PACKAGE DATA (20 PACKAGES)
+        ============================== */
+
+        const packages = {
+            goa: {
+                title: "Goa Beach Holiday",
+                category: "domestic",
+                img: [
+                    "https://images.pexels.com/photos/460376/pexels-photo-460376.jpeg",
+                    "https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg",
+                    "https://images.pexels.com/photos/914982/pexels-photo-914982.jpeg"
+                ],
+                duration: "3 Nights / 4 Days – ₹12,999 per person",
+                description: "Relax on golden beaches, enjoy nightlife, water sports, delicious seafood, and stunning sunsets.",
+                inclusions: ["3-Star Resort", "Breakfast", "Airport Transfers", "North & South Goa Tour"],
+                prices: ["Base Price: ₹12,999", "Taxes: ₹1,200", "Total: ₹14,199"],
+                itinerary: ["Arrival + Beach Visit", "North Goa Tour", "South Goa Tour", "Return"]
+            },
+
+            manali: {
+                title: "Manali Snow Tour",
+                category: "domestic",
+                img: [
+                    "https://images.pexels.com/photos/533982/pexels-photo-533982.jpeg",
+                    "https://images.pexels.com/photos/753626/pexels-photo-753626.jpeg",
+                    "https://images.pexels.com/photos/688835/pexels-photo-688835.jpeg"
+                ],
+                duration: "5 Nights / 6 Days – ₹18,999 per person",
+                description: "Snow-covered mountains, Solang Valley adventure activities, and scenic views.",
+                inclusions: ["Hotel Stay", "Meals", "Solang Valley Tour", "Rohtang Visit"],
+                prices: ["Base Price: ₹18,999", "Taxes: ₹1,800", "Total: ₹20,799"],
+                itinerary: ["Arrival", "Solang Valley", "Rohtang Pass", "Local Markets", "Adventure Day", "Return"]
+            },
+
+            kerala: {
+                title: "Kerala Backwater Tour",
+                category: "domestic",
+                img: [
+                    "https://images.pexels.com/photos/248797/pexels-photo-248797.jpeg",
+                    "https://images.pexels.com/photos/709552/pexels-photo-709552.jpeg",
+                    "https://images.pexels.com/photos/158761/pexels-photo-158761.jpeg"
+                ],
+                duration: "4 Nights / 5 Days – ₹22,999 per person",
+                description: "Enjoy houseboats, lush greenery, authentic Kerala cuisine, and peaceful backwaters.",
+                inclusions: ["Houseboat Stay", "Breakfast & Dinner", "Alleppey Backwater Cruise", "Airport Pickup"],
+                prices: ["Base Price: ₹22,999", "Taxes: ₹2,100", "Total: ₹25,099"],
+                itinerary: ["Cochin Arrival", "Munnar", "Thekkady", "Alleppey Houseboat", "Checkout"]
+            },
+
+            dubai: {
+                title: "Dubai Luxury Package",
+                category: "international",
+                img: [
+                    "https://images.pexels.com/photos/753626/pexels-photo-753626.jpeg",
+                    "https://images.pexels.com/photos/2193300/pexels-photo-2193300.jpeg",
+                    "https://images.pexels.com/photos/207983/pexels-photo-207983.jpeg"
+                ],
+                duration: "4 Nights / 5 Days – ₹45,999 per person",
+                description: "Experience luxury in Dubai with desert safari, Burj Khalifa, city tours, and beaches.",
+                inclusions: ["4-Star Hotel", "Breakfast", "Desert Safari", "Dhow Cruise", "Dubai City Tour"],
+                prices: ["Base Price: ₹45,999", "Taxes: ₹4,000", "Total: ₹49,999"],
+                itinerary: ["Arrival", "City Tour", "Desert Safari", "Dhow Cruise", "Burj Khalifa + Return"]
+            },
+
+            europe: {
+                title: "Europe Highlights",
+                category: "international",
+                img: [
+                    "https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg",
+                    "https://images.pexels.com/photos/460672/pexels-photo-460672.jpeg",
+                    "https://images.pexels.com/photos/466685/pexels-photo-466685.jpeg"
+                ],
+                duration: "7 Nights / 8 Days – ₹1,25,999 per person",
+                description: "Explore Paris, Switzerland, Italy with beautiful landscapes, food, and attractions.",
+                inclusions: ["Hotels", "Breakfast", "Intercity Transfers", "City Tours", "Schengen Visa Assistance"],
+                prices: ["Base Price: ₹1,25,999", "Taxes: ₹9,999", "Total: ₹1,35,998"],
+                itinerary: ["Paris", "Zurich", "Lucerne", "Venice", "Rome", "Vatican", "Free Day", "Return"]
+            },
+
+            thailand: {
+                title: "Thailand Special",
+                category: "international",
+                img: [
+                    "https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg",
+                    "https://images.pexels.com/photos/248771/pexels-photo-248771.jpeg",
+                    "https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg"
+                ],
+                duration: "3 Nights / 4 Days – ₹29,999 per person",
+                description: "Beaches, nightlife, temples, street food, and island hopping luxury experience.",
+                inclusions: ["Hotels", "Breakfast", "Phi Phi Island Tour", "Airport Transfers"],
+                prices: ["Base Price: ₹29,999", "Taxes: ₹3,000", "Total: ₹32,999"],
+                itinerary: ["Bangkok", "City Tour", "Phi Phi Island", "Return"]
+            },
+
+            bali: {
+                title: "Bali Romantic Escape",
+                category: "international",
+                img: [
+                    "https://www.luxurybalitravel.com/wp-content/uploads/2025/02/Main-Pool-2-Area-The-Kayon-Jungle-Villas-Luxury-Bali-Tours-and-Travel-870x555.jpg",
+                    "https://packageimage.s3.ap-south-1.amazonaws.com/Bali/image_1746528620.jpgg",
+                    "https://images.luxuryescapes.com/fl_progressive,q_auto:good/uc4cmq6oazsfqnnqvdr"
+                ],
+                duration: "5 Nights / 6 Days – ₹49,999 per person",
+                description: "Experience Bali with beaches, temples, Ubud forests, and luxury stays.",
+                inclusions: ["4-Star Stay", "Breakfast", "Ubud Tour", "Nusa Penida Day Trip"],
+                prices: ["Base Price: ₹49,999", "Taxes: ₹4,500", "Total: ₹54,499"],
+                itinerary: ["Arrival", "Ubud", "Penida Island", "Kuta Beaches", "Leisure Day", "Return"]
+            },
+
+            rishikesh: {
+                title: "Kashmir Heaven Tour",
+                category: "domestic",
+                img: [
+                    "https://images.pexels.com/photos/167046/pexels-photo-167046.jpeg",
+                    "https://images.pexels.com/photos/258196/pexels-photo-258196.jpeg",
+                    "https://images.pexels.com/photos/842711/pexels-photo-842711.jpeg"
+                ],
+                duration: "4 Nights / 5 Days – ₹19,999 per person",
+                description: "Snow peaks, Dal Lake shikara ride, Gulmarg adventures, scenic landscapes.",
+                inclusions: ["Hotel", "Shikara Ride", "Breakfast & Dinner", "Gulmarg Trip"],
+                prices: ["Base Price: ₹19,999", "Taxes: ₹1,900", "Total: ₹21,899"],
+                itinerary: ["Srinagar", "Gulmarg", "Pahalgam", "Sonmarg", "Return"]
+            },
+
+            jaipur: {
+                title: "Royal Rajasthan Heritage Tour",
+                category: "domestic",
+                img: [
+                    "https://images.pexels.com/photos/460376/pexels-photo-460376.jpeg",
+                    "https://images.pexels.com/photos/3568444/pexels-photo-3568444.jpeg",
+                    "https://images.pexels.com/photos/998641/pexels-photo-998641.jpeg"
+                ],
+                duration: "5 Nights / 6 Days – ₹24,999 per person",
+                description: "Forts, palaces, culture, desert safari, and heritage-rich sites.",
+                inclusions: ["Hotel Stay", "Breakfast", "City Tours", "Camel Safari"],
+                prices: ["Base Price: ₹24,999", "Taxes: ₹2,500", "Total: ₹27,499"],
+                itinerary: ["Jaipur", "Jodhpur", "Udaipur", "Desert Safari", "Markets", "Return"]
+            },
+
+            andaman: {
+                title: "Andaman Beach Paradise",
+                category: "domestic",
+                img: [
+                    "https://images.pexels.com/photos/386148/pexels-photo-386148.jpeg",
+                    "https://images.pexels.com/photos/1483053/pexels-photo-1483053.jpeg",
+                    "https://images.pexels.com/photos/531602/pexels-photo-531602.jpeg"
+                ],
+                duration: "6 Nights / 7 Days – ₹39,999 per person",
+                description: "Clear blue waters, Havelock Island, scuba diving, and beach resorts.",
+                inclusions: ["Beach Resort", "Ferry Tickets", "Breakfast", "Elephant Beach Tour"],
+                prices: ["Base Price: ₹39,999", "Taxes: ₹3,800", "Total: ₹43,799"],
+                itinerary: ["Port Blair", "Havelock", "Neil Island", "Water Sports", "Leisure", "Return"]
+            },
+
+            singapore: {
+                title: "Singapore Family Package",
+                category: "international",
+                img: [
+                    "https://images.pexels.com/photos/208701/pexels-photo-208701.jpeg",
+                    "https://images.pexels.com/photos/245535/pexels-photo-245535.jpeg",
+                    "https://images.pexels.com/photos/240320/pexels-photo-240320.jpeg"
+                ],
+                duration: "4 Nights / 5 Days – ₹59,999 per person",
+                description: "Universal Studios, Sentosa Island, Night Safari, Gardens by the Bay.",
+                inclusions: ["Hotel", "Breakfast", "City Tour", "Universal Ticket"],
+                prices: ["Base Price: ₹59,999", "Taxes: ₹4,900", "Total: ₹64,899"],
+                itinerary: ["Arrival", "City Tour", "Sentosa", "Universal", "Return"]
+            },
+
+            malaysia: {
+                title: "Malaysia Explorer",
+                category: "international",
+                img: [
+                    "https://images.pexels.com/photos/2134473/pexels-photo-2134473.jpeg",
+                    "https://images.pexels.com/photos/2525892/pexels-photo-2525892.jpeg",
+                    "https://images.pexels.com/photos/161931/pexels-photo-161931.jpeg"
+                ],
+                duration: "3 Nights / 4 Days – ₹27,999 per person",
+                description: "Twin towers, culture, food, shopping, and theme park fun.",
+                inclusions: ["Hotel", "Breakfast", "City Tour", "Transfers"],
+                prices: ["Base Price: ₹27,999", "Taxes: ₹2,500", "Total: ₹30,499"],
+                itinerary: ["Arrival", "City Tour", "Genting Highlands", "Return"]
+            },
+
+            ladakh: {
+                title: "Leh Ladakh Adventure",
+                category: "domestic",
+                img: [
+                    "https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg",
+                    "https://images.pexels.com/photos/386148/pexels-photo-386148.jpeg",
+                    "https://images.pexels.com/photos/1483053/pexels-photo-1483053.jpeg"
+                ],
+                duration: "6 Nights / 7 Days – ₹34,999 per person",
+                description: "Adventure biking, Pangong Lake, monasteries, and high passes.",
+                inclusions: ["Hotel", "Breakfast & Dinner", "Bike Tour Option", "Transfers"],
+                prices: ["Base Price: ₹34,999", "Taxes: ₹2,900", "Total: ₹37,899"],
+                itinerary: ["Leh", "Nubra Valley", "Pangong", "Monasteries", "Return"]
+            },
+
+            maldives: {
+                title: "Maldives Water Villa Stay",
+                category: "international",
+                img: [
+                    "https://images.pexels.com/photos/260651/pexels-photo-260651.jpeg",
+                    "https://images.pexels.com/photos/2444861/pexels-photo-2444861.jpeg",
+                    "https://images.pexels.com/photos/386148/pexels-photo-386148.jpeg"
+                ],
+                duration: "4 Nights / 5 Days – ₹85,999 per person",
+                description: "Luxury water villas, private beaches, snorkeling, cruises and sunsets.",
+                inclusions: ["Water Villa", "All Meals", "Transfers", "Resort Activities"],
+                prices: ["Base Price: ₹85,999", "Taxes: ₹7,400", "Total: ₹93,399"],
+                itinerary: ["Arrival", "Resort Activities", "Water Sports", "Cruise", "Return"]
+            },
+
+            mumbai: {
+                title: "Mumbai City Explorer",
+                category: "domestic",
+                img: [
+                    "https://images.pexels.com/photos/356844/pexels-photo-356844.jpeg",
+                    "https://images.pexels.com/photos/604324/pexels-photo-604324.jpeg",
+                    "https://images.pexels.com/photos/1101581/pexels-photo-1101581.jpeg"
+                ],
+                duration: "3 Nights / 4 Days – ₹10,499 per person",
+                description: "Experience the fast-paced life of Mumbai with Marine Drive, Gateway of India, Bollywood locations, and street food tours.",
+                inclusions: [
+                    "Hotel Stay (3 Nights)",
+                    "Breakfast Included",
+                    "Mumbai City Tour",
+                    "Gateway of India Boat Ride",
+                    "Airport Transfers"
+                ],
+                prices: [
+                    "Base Price: ₹10,499",
+                    "Taxes: ₹999",
+                    "Total: ₹11,498"
+                ],
+                itinerary: [
+                    "Arrival + Marine Drive",
+                    "Full Day City Tour",
+                    "Elephanta Caves + Colaba Market",
+                    "Departure"
+                ]
+            },
+
+            usa: {
+                title: "USA Grand Tour",
+                category: "international",
+                img: [
+                    "https://images.pexels.com/photos/356844/pexels-photo-356844.jpeg",
+                    "https://images.pexels.com/photos/39811/pexels-photo-39811.jpeg",
+                    "https://images.pexels.com/photos/208733/pexels-photo-208733.jpeg"
+                ],
+                duration: "10 Nights / 11 Days – ₹1,95,000 per person",
+                description: "Explore major US cities: New York, Washington DC, Las Vegas & Los Angeles with guided sightseeing and premium hotels.",
+                inclusions: [
+                    "4-Star Hotels",
+                    "Daily Breakfast",
+                    "City Tours",
+                    "Statue of Liberty Cruise",
+                    "LA Hollywood Tour",
+                    "Las Vegas Night Tour"
+                ],
+                prices: [
+                    "Base Price: ₹1,95,000",
+                    "Visa Fees: ₹12,000",
+                    "Taxes: ₹8,000",
+                    "Total: ₹2,15,000"
+                ],
+                itinerary: [
+                    "Arrival – New York",
+                    "NYC Tour",
+                    "Statue of Liberty",
+                    "Washington D.C.",
+                    "Las Vegas Arrival",
+                    "Vegas Night Tour",
+                    "Grand Canyon Day",
+                    "Los Angeles",
+                    "Hollywood Tour",
+                    "Shopping Day",
+                    "Departure"
+                ]
+            },
+
+            canada: {
+                title: "Canada Explorer",
+                category: "international",
+                img: [
+                    "https://images.pexels.com/photos/1428277/pexels-photo-1428277.jpeg",
+                    "https://images.pexels.com/photos/462118/pexels-photo-462118.jpeg",
+                    "https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg"
+                ],
+                duration: "8 Nights / 9 Days – ₹1,65,000 per person",
+                description: "Discover beautiful landscapes and modern cities—Toronto, Niagara Falls, Montreal & Vancouver with premium stays.",
+                inclusions: [
+                    "4-Star Hotels",
+                    "Breakfast Included",
+                    "Niagara Falls Day Tour",
+                    "Toronto Tower Entry",
+                    "Vancouver City Tour"
+                ],
+                prices: [
+                    "Base Price: ₹1,65,000",
+                    "Visa Fees: ₹8,000",
+                    "Taxes: ₹6,000",
+                    "Total: ₹1,79,000"
+                ],
+                itinerary: [
+                    "Arrival – Toronto",
+                    "Toronto City Tour",
+                    "Niagara Falls Tour",
+                    "Fly to Montreal",
+                    "Montreal City Tour",
+                    "Vancouver Arrival",
+                    "Vancouver Sightseeing",
+                    "Free & Shopping Day",
+                    "Departure"
+                ]
+            },
+
+            darjeeling: {
+                title: "Darjeeling Himalayan Escape",
+                category: "domestic",
+                img: [
+                    "https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg",
+                    "https://images.pexels.com/photos/753626/pexels-photo-753626.jpeg",
+                    "https://images.pexels.com/photos/688835/pexels-photo-688835.jpeg"
+                ],
+                duration: "4 Nights / 5 Days – ₹14,499 per person",
+                description: "A peaceful hill station tour with Tiger Hill sunrise, tea gardens, Himalayan Mountaineering Institute, and Batasia Loop.",
+                inclusions: [
+                    "Hotel Stay (4 Nights)",
+                    "Breakfast + Dinner",
+                    "Darjeeling Sightseeing",
+                    "Tiger Hill Sunrise Tour",
+                    "Transfers Included"
+                ],
+                prices: [
+                    "Base Price: ₹14,499",
+                    "Taxes: ₹1,299",
+                    "Total: ₹15,798"
+                ],
+                itinerary: [
+                    "Arrival + Mall Road",
+                    "Tiger Hill + Full Day Tour",
+                    "Mirik Lake Trip",
+                    "Tea Garden Visit + HMI",
+                    "Departure"
+                ]
+            }
+
+        };
+
+
+        /* ==============================
+           LOAD CURRENT PACKAGE
+        ============================== */
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const pkg = packages[id];
+
+        // Load Title + Description + Inclusions
+        document.getElementById("package-title").textContent = pkg.title;
+        document.getElementById("package-duration").textContent = pkg.duration;
+        document.getElementById("package-description").textContent = pkg.description;
+
+        // Load Inclusions
+        pkg.inclusions.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            document.getElementById("package-inclusions").appendChild(li);
+        });
+
+        // Load Pricing
+        pkg.prices.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            document.getElementById("package-prices").appendChild(li);
+        });
+
+        // Load Itinerary
+        pkg.itinerary.forEach(day => {
+            const li = document.createElement("li");
+            li.textContent = day;
+            document.getElementById("package-itinerary").appendChild(li);
+        });
+
+        /* ==============================
+           GALLERY SLIDER
+        ============================== */
+
+        let slideIndex = 0;
+        const slidesContainer = document.getElementById("slides");
+
+        pkg.img.forEach(src => {
+            const img = document.createElement("img");
+            img.src = src;
+            slidesContainer.appendChild(img);
+        });
+
+        function showSlide(n) {
+            let slides = slidesContainer.children;
+            if (n >= slides.length) slideIndex = 0;
+            if (n < 0) slideIndex = slides.length - 1;
+
+            slidesContainer.style.transform = `translateX(-${slideIndex * 100}%)`;
+        }
+
+        function changeSlide(n) {
+            slideIndex += n;
+            showSlide(slideIndex);
+        }
+
+        setInterval(() => {
+            changeSlide(1);
+        }, 4000);
+
+        /* ==============================
+           SIMILAR PACKAGES
+        ============================== */
+
+        const similar = Object.entries(packages)
+            .filter(([key, value]) => value.category === pkg.category && key !== id)
+            .slice(0, 4);
+
+        similar.forEach(([key, value]) => {
+            const card = document.createElement("div");
+            card.classList.add("similar-card");
+            card.innerHTML = `
+        <img src="${value.img[0]}" alt="">
+        <h4>${value.title}</h4>
+        <p>${value.duration}</p>
+        <a href="detail.html?id=${key}" class="similar-btn">View Details</a>
+    `;
+            document.getElementById("similar-grid").appendChild(card);
+        });
+    </script>
+
+</body>
+
+</html>

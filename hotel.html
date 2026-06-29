@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TripNest Hotels</title>
+
+  <!-- jsPDF (for PDF receipt) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    /* ---------- BASE ---------- */
+    :root{
+      --primary:#022c46;
+      --accent:#4534df;
+      --card:#ffffff;
+      --bg:#eef3ff;
+      --muted:#6b7280;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    /* ---------- NAV ---------- */
+    .navbar{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 22px;
+      background:var(--primary);
+      color:white;
+      position:sticky;
+      top:0;
+      z-index:60;
+    }
+    .brand {
+      display:flex; align-items:center; gap:12px;
+    }
+    .brand img{
+      width:44px; height:44px; object-fit:contain; border-radius:6px; background:rgba(255,255,255,0.03);
+    }
+    .brand h1{font-size:20px;margin:0;font-weight:700}
+
+    .nav-links{display:flex; gap:18px; align-items:center; margin:0; padding:0; list-style:none}
+    .nav-links a{color:#e6f0ff;text-decoration:none;font-weight:600}
+    .nav-links a.active{color:white;text-decoration:underline 2px;}
+
+    /* ---------- SEARCH + SLIDER WRAPPER ---------- */
+    .top-wrap{
+      max-width:1150px;
+      margin:18px auto;
+      padding:0 16px;
+    }
+
+    .search-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:14px;
+    }
+    .search-row input[type="text"],
+    .search-row select{
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #ccd6ff;
+      background:white;
+      min-width:180px;
+      font-size:14px;
+    }
+    .search-row button{
+      background: rgb(4, 64, 92);
+      color:white;
+      border:none;
+      padding:10px 16px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    /* SLIDER WRAPPER */
+.slider-wrapper {
+    overflow: hidden;
+    width: 100%;
+    padding: 10px 0;
+    background: rgb(240, 244, 255);
+}
+
+/* SLIDER TRACK */
+.slider {
+    display: flex;
+    gap: 15px;
+    animation: scroll 45s linear infinite;
+}
+
+/* IMAGES */
+.slider img {
+    height: 180px;
+    width: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* HOVER — STOP ANIMATION */
+.slider-wrapper:hover .slider {
+    animation-play-state: paused;
+}
+
+/* AUTO SCROLL KEYFRAMES */
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+    /* pagination dots */
+    .dots {
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      margin:10px 0;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:rgba(0,0,0,0.14);
+      cursor:pointer;
+      transition:all .2s;
+    }
+    .dot.active{background:var(--primary); transform:scale(1.15)}
+
+    /* ---------- HOTEL GRID ---------- */
+    .hotel-grid{
+      max-width:1150px;margin:12px auto;padding:0 16px 80px; display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap:18px;
+    }
+    .hotel-card{
+      background:var(--card); border-radius:12px; overflow:hidden;
+      box-shadow:0 6px 18px rgba(2,6,23,0.06); display:flex; flex-direction:column;
+    }
+    .hotel-card img{width:100%; height:140px; object-fit:cover}
+    .hotel-body{padding:12px 14px; flex:1 1 auto; display:flex; flex-direction:column; gap:8px}
+    .hotel-body h3{margin:0;font-size:16px}
+    .hotel-body p{margin:0;color: rgb(11, 15, 21);font-size:14px}
+    .hotel-meta{display:flex; justify-content:space-between; align-items:center; margin-top:6px}
+    .price{color: rgb(96, 8, 22); font-weight:700}
+    .details-btn{
+      background: rgb(138, 4, 47); color:white; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:600;
+    }
+
+    /* ---------- POPUPS ---------- */
+    .popup{
+      position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(5,10,30,0.6);
+      display:none; align-items:center; justify-content:center; z-index:120;
+    }
+    .box{
+      width:92%; max-width:720px; background:white; border-radius:12px; padding:18px; position:relative;
+      box-shadow:0 12px 40px rgba(7,12,30,0.35);
+      max-height:90vh; overflow:auto;
+    }
+    .box .close{
+      position:absolute; right:14px; top:12px; font-size:20px; cursor:pointer; color:#374151;
+    }
+    .details-grid{display:grid; grid-template-columns: 1fr 1fr; gap:14px; align-items:start}
+    .details-grid img{width:100%; height:240px; object-fit:cover; border-radius:8px}
+    .details-info h2{margin:0 0 8px 0}
+    .details-info p{color:var(--muted); margin:6px 0}
+    .details-info .price{font-size:18px; color:var(--primary); font-weight:800}
+    .book-btn{margin-top:12px; background:var(--accent); color:white; padding:10px 14px; border-radius:8px; border:none; cursor:pointer}
+
+    /* booking form style */
+    .booking-form label{display:block; font-weight:700; margin-top:8px}
+    .booking-form input{width:100%; padding:10px; border-radius:8px; border:1px solid #d1d5db; margin-top:6px}
+
+    /* confirmation box */
+    .confirm-actions{display:flex; gap:10px; justify-content:center; margin-top:12px}
+    .confirm-actions button{padding:10px 16px; border-radius:8px; border:none; cursor:pointer}
+    .btn-download{background:var(--primary); color:white}
+    .btn-close{background:#6b7280; color:white}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:860px){
+      .details-grid{grid-template-columns:1fr}
+      .slide{min-width:80%}
+      .slider-track{padding-left:6px; padding-right:6px;}
+    }
+/*title*/
+    .hotel-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #000102;
+}
+/*paragraph*/
+.hotel-subtitle {
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+    max-width: 800px;
+    margin: 0 auto 25px auto; /* center & spacing */
+    line-height: 1.6;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="brand">
+      <!-- USING UPLOADED LOCAL FILE PATH as logo (developer requested) -->
+      <img src="/mnt/data/A_digital_graphic_displays_a_horizontal_navigation.png" alt="TripNest Logo" />
+      <h1>TripNest Hotels</h1>
+    </div>
+
+    <ul class="nav-links" aria-label="main navigation">
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active">Hotels</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="vehicle.html">Vehicles</a></li>
+    </ul>
+  </header>
+
+  <!-- top wrap: search + slider -->
+  <div class="top-wrap">
+    <section class="search-row">
+      <input id="searchCity" type="text" placeholder="Search hotels by city (e.g. Goa, Delhi)" />
+      <select id="priceFilter">
+        <option value="">Price</option>
+        <option value="low">Below ₹2000</option>
+        <option value="mid">₹2000 - ₹5000</option>
+        <option value="high">Above ₹5000</option>
+      </select>
+
+      <select id="ratingFilter">
+        <option value="">Rating</option>
+        <option value="5">5 ★</option>
+        <option value="4">4 ★ & above</option>
+        <option value="3">3 ★ & above</option>
+      </select>
+
+      <button onclick="applyFilters()">Apply</button>
+    </section>
+  </div>
+
+  <!-- HOTEL IMAGE SLIDER -->
+<div class="slider-wrapper">
+    <div class="slider" id="hotelSlider">
+        <!-- 20 HQ hotel & room images -->
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb">
+        <img src="https://images.unsplash.com/photo-1501117716987-c8e1ecb210b0">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945">
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b">
+        <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7">
+        <img src="https://images.unsplash.com/photo-1534709153997-d4529a67a963">
+        <img src="https://images.unsplash.com/photo-1560448075-bb485b067938">
+        <img src="https://images.unsplash.com/photo-1568495248636-6432b97bd949">
+        <img src="https://images.unsplash.com/photo-1551887373-6edba1f7d3e9">
+
+        <!-- EXTRA 10 images -->
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267">
+        <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7">
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d">
+        <img src="https://images.unsplash.com/photo-1528495612343-9fa9d7c7b1b4">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+        <img src="https://images.unsplash.com/photo-1549294413-26f195200c16">
+        <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb">
+        <img src="https://images.unsplash.com/photo-1590490359854-dfba19688d60">
+        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9">
+        <img src="https://images.unsplash.com/photo-1500219833813-63d1d07c7a9a">
+    </div>
+</div>
+
+  <!-- hotels grid -->
+   <h2 class="hotel-title">Find Your Comfort Away From Home</h2>
+    <p>Choose from premium hotels across top destinations at unbeatable prices. Enjoy comfort, luxury, and peace of mind—your perfect stay is just a click away.</p>
+   <section class="hotel-grid" id="hotelList"></section>
+
+  <!-- DETAILS POPUP -->
+  <div class="popup" id="detailsPopup" aria-hidden="true">
+    <div class="box details-box" role="dialog" aria-modal="true">
+      <span class="close" onclick="closeDetails()">✖</span>
+      <div class="details-grid">
+        <img id="detailImg" src="" alt="hotel image" />
+        <div class="details-info">
+          <h2 id="detailName">Hotel Name</h2>
+          <p id="detailCity">City</p>
+          <p id="detailDesc">Description</p>
+          <p class="price" id="detailPrice">₹0/night</p>
+          <button class="book-btn" onclick="openBooking()">Book Room</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING POPUP -->
+  <div class="popup" id="bookingPopup" aria-hidden="true">
+    <div class="box booking-box" role="dialog" aria-modal="true">
+      <span class="close" onclick="closeBooking()">✖</span>
+      <div>
+        <h2>Hotel Booking</h2>
+        <form class="booking-form" onsubmit="event.preventDefault(); confirmHotelBooking()">
+          <label>Guest Name</label>
+          <input id="guestName" type="text" placeholder="Your full name" required>
+
+          <label>Check-in</label>
+          <input id="checkIn" type="date" required>
+
+          <label>Check-out</label>
+          <input id="checkOut" type="date" required>
+
+          <button type="submit">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM POPUP -->
+  <div class="popup" id="confirmPopup" aria-hidden="true">
+    <div class="box confirm-box" role="dialog" aria-modal="true">
+      <span class="close" onclick="closeConfirm()">✖</span>
+      <h2>Booking Confirmed ✔</h2>
+      <p>Your booking has been recorded. Download your receipt below.</p>
+      <div class="confirm-actions">
+        <button class="btn-download" onclick="downloadPDF()">Download PDF</button>
+        <button class="btn-close" onclick="closeConfirm()">Close</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ---------- HOTEL DATA ---------- */
+const hotels = [
+  {name:"Taj Palace", city:"Delhi", rating:5, price:6500, img:"https://images.unsplash.com/photo-1542314831-068cd1dbfeeb"},
+  {name:"The Leela", city:"Mumbai", rating:5, price:7200, img:"https://images.unsplash.com/photo-1582719508461-905c673771fd"},
+  {name:"Aloft Hotel", city:"Bangalore", rating:4, price:4200, img:"https://images.unsplash.com/photo-1582719478250-c89cae4dc85b"},
+  {name:"Hotel Sunrise", city:"Goa", rating:3, price:1800, img:"https://images.unsplash.com/photo-1501117716987-c8e1ecb210b0"},
+  {name:"Royal Orchid", city:"Chennai", rating:4, price:3500, img:"https://images.unsplash.com/photo-1566073771259-6a8506099945"},
+  {name:"Blue Lagoon Resort", city:"Pondicherry", rating:5, price:5600, img:"https://images.unsplash.com/photo-1501117716987-c8e1ecb210b0"},
+  {name:"Sea View Resort", city:"Goa", rating:4, price:2800, img:"https://images.unsplash.com/photo-1538985332255-3f6c94713848"},
+  {name:"Grand Hyatt", city:"Delhi", rating:5, price:7500, img:"https://images.unsplash.com/photo-1500534623283-312aade485b7"},
+  {name:"Holiday Inn", city:"Jaipur", rating:3, price:2100, img:"https://images.unsplash.com/photo-1584132967334-10e028bd69f7"},
+  {name:"The Fern", city:"Nagpur", rating:4, price:3300, img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c"}
+];
+
+/* ---------- INITIAL RENDER ---------- */
+const hotelListEl = document.getElementById('hotelList');
+function renderHotels(list){
+  hotelListEl.innerHTML = list.map(h => `
+    <article class="hotel-card" tabindex="0">
+      <img src="${h.img}" alt="${h.name}">
+      <div class="hotel-body">
+        <h3>${h.name}</h3>
+        <p>📍 ${h.city}</p>
+        <div class="hotel-meta">
+          <div><span>⭐ ${h.rating}</span></div>
+          <div class="price">₹${h.price}/night</div>
+        </div>
+        <div style="margin-top:10px">
+          <button class="details-btn" onclick='openDetails(${JSON.stringify(h)})'>View Details</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+renderHotels(hotels);
+
+/* ---------- FILTERS ---------- */
+const searchCity = document.getElementById('searchCity');
+const priceFilter = document.getElementById('priceFilter');
+const ratingFilter = document.getElementById('ratingFilter');
+
+function applyFilters(){
+  const city = (searchCity.value || '').trim().toLowerCase();
+  const price = priceFilter.value;
+  const rating = ratingFilter.value;
+
+  const filtered = hotels.filter(h => {
+    const cityMatch = h.city.toLowerCase().includes(city);
+    const ratingMatch = !rating || h.rating >= Number(rating);
+    const priceMatch = !price ||
+      (price==='low' && h.price < 2000) ||
+      (price==='mid' && h.price>=2000 && h.price<=5000) ||
+      (price==='high' && h.price>5000);
+    return cityMatch && ratingMatch && priceMatch;
+  });
+
+  renderHotels(filtered);
+}
+
+/* ---------- DETAILS + BOOKING HANDLERS ---------- */
+const detailsPopup = document.getElementById('detailsPopup');
+const bookingPopup = document.getElementById('bookingPopup');
+const confirmPopup = document.getElementById('confirmPopup');
+
+const detailImg = document.getElementById('detailImg');
+const detailName = document.getElementById('detailName');
+const detailCity = document.getElementById('detailCity');
+const detailDesc = document.getElementById('detailDesc');
+const detailPrice = document.getElementById('detailPrice');
+
+let selectedHotel = null;
+
+function openDetails(h){
+  selectedHotel = h;
+  detailImg.src = h.img;
+  detailName.textContent = h.name;
+  detailCity.textContent = '📍 ' + h.city;
+  detailDesc.textContent = 'Experience luxury and comfort with premium facilities, excellent service and convenient location.';
+  detailPrice.textContent = '₹' + h.price + '/night';
+  detailsPopup.style.display = 'flex';
+  detailsPopup.setAttribute('aria-hidden','false');
+}
+
+function closeDetails(){
+  detailsPopup.style.display = 'none';
+  detailsPopup.setAttribute('aria-hidden','true');
+}
+
+/* booking */
+function openBooking(){
+  // prefill guestName optionally
+  bookingPopup.style.display = 'flex';
+  bookingPopup.setAttribute('aria-hidden','false');
+}
+
+function closeBooking(){
+  bookingPopup.style.display = 'none';
+  bookingPopup.setAttribute('aria-hidden','true');
+}
+
+/* confirm booking */
+function confirmHotelBooking(){
+  // Here you could validate dates etc. For demo simply show confirm
+  closeBooking();
+  confirmPopup.style.display = 'flex';
+  confirmPopup.setAttribute('aria-hidden','false');
+}
+
+/* close confirm */
+function closeConfirm(){
+  confirmPopup.style.display = 'none';
+  confirmPopup.setAttribute('aria-hidden','true');
+}
+
+/* ---------- PDF GENERATOR ---------- */
+async function downloadPDF(){
+  // read guest and dates
+  const guest = document.getElementById('guestName').value || 'Guest';
+  const checkIn = document.getElementById('checkIn').value || 'N/A';
+  const checkOut = document.getElementById('checkOut').value || 'N/A';
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFontSize(18);
+  doc.text('TravelGo — Hotel Booking Receipt', 20, 20);
+
+  doc.setFontSize(12);
+  doc.text(`Guest: ${guest}`, 20, 40);
+  doc.text(`Hotel: ${selectedHotel ? selectedHotel.name : 'N/A'}`, 20, 50);
+  doc.text(`Location: ${selectedHotel ? selectedHotel.city : 'N/A'}`, 20, 60);
+  doc.text(`Check-in: ${checkIn}`, 20, 70);
+  doc.text(`Check-out: ${checkOut}`, 20, 80);
+  doc.text(`Price / night: ₹${selectedHotel ? selectedHotel.price : 'N/A'}`, 20, 90);
+
+  doc.setFontSize(11);
+  doc.text('Thank you for booking with TravelGo. Safe travels!', 20, 110);
+
+  doc.save('travelgo_hotel_receipt.pdf');
+}
+
+/* ---------- IMAGE SLIDER (draggable + dots) ---------- */
+(function initSlider(){
+  const track = document.getElementById('sliderTrack');
+  const slides = Array.from(track.children);
+  const dotsContainer = document.getElementById('sliderDots');
+
+  let index = 0;
+  let isDown = false;
+  let startX = 0;
+  let currentTranslate = 0;
+  let prevTranslate = 0;
+  let animationID = 0;
+
+  // create dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.addEventListener('click', ()=>{ goTo(i); });
+    dotsContainer.appendChild(d);
+  });
+
+  function updateDots(){
+    const ds = dotsContainer.querySelectorAll('.dot');
+    ds.forEach((d, i)=> d.classList.toggle('active', i===index));
+  }
+
+  function setPositionByIndex(){
+    const slideWidth = slides[0].getBoundingClientRect().width + 10; // include gap
+    currentTranslate = -index * slideWidth;
+    prevTranslate = currentTranslate;
+    setSliderTransform();
+    updateDots();
+  }
+
+  function setSliderTransform(){
+    track.style.transform = `translateX(${currentTranslate}px)`;
+  }
+
+  function goTo(i){
+    index = Math.max(0, Math.min(i, slides.length-1));
+    setPositionByIndex();
+  }
+
+  // pointer events
+  track.addEventListener('pointerdown', (e)=>{
+    isDown = true;
+    startX = e.clientX;
+    track.style.cursor = 'grabbing';
+  });
+  window.addEventListener('pointerup', (e)=>{
+    if(!isDown) return;
+    isDown = false;
+    const moved = e.clientX - startX;
+    // detect swipe threshold
+    if(moved < -60 && index < slides.length-1) index++;
+    if(moved > 60 && index > 0) index--;
+    setPositionByIndex();
+    track.style.cursor = 'grab';
+  });
+  track.addEventListener('pointermove', (e)=>{
+    if(!isDown) return;
+    const moved = e.clientX - startX;
+    const slideWidth = slides[0].getBoundingClientRect().width + 10;
+    currentTranslate = prevTranslate + moved;
+    track.style.transform = `translateX(${currentTranslate}px)`;
+  });
+
+  // resize -> reset
+  window.addEventListener('resize', () => setPositionByIndex());
+
+  // initialize
+  setPositionByIndex();
+})();
+
+/* Optional: expose some functions to global for debugging */
+window.applyFilters = applyFilters;
+window.openDetails = openDetails;
+window.openBooking = openBooking;
+window.downloadPDF = downloadPDF;
+window.confirmHotelBooking = confirmHotelBooking;
+</script>
+<script>
+const slider = document.getElementById("hotelSlider");
+
+let isDown = false;
+let startX;
+let scrollLeft;
+
+slider.addEventListener("mousedown", e => {
+    isDown = true;
+    slider.classList.add("dragging");
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeft = slider.scrollLeft;
+});
+
+slider.addEventListener("mouseleave", () => {
+    isDown = false;
+    slider.classList.remove("dragging");
+});
+
+slider.addEventListener("mouseup", () => {
+    isDown = false;
+    slider.classList.remove("dragging");
+});
+
+slider.addEventListener("mousemove", e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - slider.offsetLeft;
+    const walk = (x - startX) * 2;
+    slider.scrollLeft = scrollLeft - walk;
+});
+
+// Touch support
+slider.addEventListener("touchstart", e => {
+    isDown = true;
+    startX = e.touches[0].clientX;
+    scrollLeft = slider.scrollLeft;
+});
+slider.addEventListener("touchmove", e => {
+    if (!isDown) return;
+    const x = e.touches[0].clientX;
+    const walk = (x - startX) * 2;
+    slider.scrollLeft = scrollLeft - walk;
+});
+slider.addEventListener("touchend", () => isDown = false);
+</script>
+
+</body>
+</html>

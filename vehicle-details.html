@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Details</title>
+    <link rel="stylesheet" href="vehicle-details.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .details-container {
+            display: flex;
+            gap: 40px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+            align-items: center;
+        }
+
+        .vehicle-img {
+            width: 45%;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .info {
+            width: 50%;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 32px;
+            color: #222;
+        }
+
+        .features li {
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 600;
+            color: #007bff;
+            margin: 15px 0;
+        }
+
+        .book-btn {
+            padding: 12px 20px;
+            background: #007bff;
+            border: none;
+            color: white;
+            font-size: 17px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* BOOKING POPUP */
+        .booking-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .booking-box {
+            width: 360px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            animation: fadeIn 0.3s ease;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background: #28a745;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="details-container">
+        <img id="vehicleImg" class="vehicle-img">
+
+        <div class="info">
+            <h2 id="vehicleName"></h2>
+
+            <p id="description">
+                This vehicle offers premium comfort, perfect for long rides, hills, and family tours.
+            </p>
+
+            <ul class="features">
+                <li>✔ Air Conditioned</li>
+                <li>✔ Comfortable Seating</li>
+                <li>✔ Professional Driver</li>
+                <li>✔ Well Maintained</li>
+            </ul>
+
+            <h3 class="price" id="vehiclePrice"></h3>
+
+            <button class="book-btn" onclick="openBooking()">Book Vehicle</button>
+        </div>
+    </section>
+
+    <!-- BOOKING POPUP -->
+    <div class="booking-popup" id="bookingPopup">
+        <div class="booking-box">
+            <span class="close" onclick="closeBooking()">✖</span>
+            <h2>Book Vehicle</h2>
+
+            <form id="bookingForm">
+                <label>Vehicle Name</label>
+                <input type="text" id="popupVehicleName" readonly>
+
+                <label>Your Name</label>
+                <input type="text" id="custName" required>
+
+                <label>Email</label>
+                <input type="email" id="email" required>
+
+                <label>Pickup Date</label>
+                <input type="date" id="pickup" required>
+
+                <button class="submit-btn">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+<script>
+    // Read URL Parameters
+    const params = new URLSearchParams(window.location.search);
+
+    const name = params.get("name");
+    const img = params.get("img");
+    const price = params.get("price");
+    const seats = params.get("seats");
+
+    document.getElementById("vehicleName").innerText = name;
+    document.getElementById("vehicleImg").src = img;
+    document.getElementById("vehiclePrice").innerText = "₹" + price + "/day";
+
+    // BOOK NOW POPUP
+    function openBooking() {
+        document.getElementById("popupVehicleName").value = name;
+        document.getElementById("bookingPopup").style.display = "flex";
+
+        document.getElementById("bookingForm").onsubmit = function(e){
+            e.preventDefault();
+
+            const booking = {
+                vehicleName: name,
+                price: price,
+                email: document.getElementById("email").value,
+                pickup: document.getElementById("pickup").value
+            };
+
+            sessionStorage.setItem("vehicle_booking", JSON.stringify(booking));
+            window.location.href = "success.html";
+        }
+    }
+
+    function closeBooking() {
+        document.getElementById("bookingPopup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback – TripNest</title>
+    <link rel="stylesheet" href="feedback.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <h1 class="logo">TripNest Feedback</h1>
+</header>
+
+<section class="feedback-section">
+
+    <h2 class="title">What People Say About Us</h2>
+
+    <div class="feedback-grid" id="feedbackList">
+
+        <!-- Existing 8 Feedback Cards -->
+        <div class="card"><h3>Aarav Sharma</h3><p>"Amazing travel experience!"</p><div class="stars">★★★★★</div></div>
+        <div class="card"><h3>Pooja Verma</h3><p>"Super easy booking process."</p><div class="stars">★★★★★</div></div>
+        <div class="card"><h3>Rohan Singh</h3><p>"Affordable and friendly service."</p><div class="stars">★★★★☆</div></div>
+        <div class="card"><h3>Meera Kapoor</h3><p>"Great hotel package!"</p><div class="stars">★★★★★</div></div>
+        <div class="card"><h3>Aditya Patel</h3><p>"Loved the adventure activities."</p><div class="stars">★★★★☆</div></div>
+        <div class="card"><h3>Simran Kaur</h3><p>"Excellent support team."</p><div class="stars">★★★★★</div></div>
+        <div class="card"><h3>Rahul Desai</h3><p>"Smooth flight & cab booking."</p><div class="stars">★★★★☆</div></div>
+        <div class="card"><h3>Anika Reddy</h3><p>"Great UI & smooth experience."</p><div class="stars">★★★★★</div></div>
+
+    </div>
+
+</section>
+
+<!-- FLOATING FEEDBACK BUTTON -->
+<button id="toggleBtn" class="float-btn">Feedback</button>
+
+<!-- FEEDBACK FORM BOX -->
+<div class="feedback-box hidden" id="fbBox">
+    <h3>Give Your Feedback</h3>
+    
+    <input type="text" id="name" placeholder="Your Name">
+
+    <!-- Star rating -->
+    <div class="rating">
+        <span onclick="rate(1)">★</span>
+        <span onclick="rate(2)">★</span>
+        <span onclick="rate(3)">★</span>
+        <span onclick="rate(4)">★</span>
+        <span onclick="rate(5)">★</span>
+    </div>
+
+    <textarea id="message" placeholder="Your Feedback"></textarea>
+    <button onclick="sendFeedback()">Submit</button>
+</div>
+
+<script>
+let selectedRating = 0;
+
+// Highlight stars when selected
+function rate(stars) {
+    selectedRating = stars;
+    const starElems = document.querySelectorAll(".rating span");
+    starElems.forEach((s, i) => {
+        s.style.color = (i < stars) ? "gold" : "#ccc";
+    });
+}
+
+// Add new feedback to grid
+function sendFeedback() {
+    const name = document.getElementById("name").value.trim();
+    const msg = document.getElementById("message").value.trim();
+
+    if (!name || !msg || selectedRating === 0) {
+        alert("Please fill all fields and select rating.");
+        return;
+    }
+
+    // Convert rating to star string
+    const stars = "★★★★★☆☆☆☆☆".slice(5 - selectedRating, 10 - selectedRating);
+
+    // Create new card
+    const newCard = `
+        <div class="card">
+            <h3>${name}</h3>
+            <p>"${msg}"</p>
+            <div class="stars">${"★".repeat(selectedRating)}${"☆".repeat(5 - selectedRating)}</div>
+        </div>
+    `;
+
+    document.getElementById("feedbackList").innerHTML += newCard;
+
+    // Clear form
+    document.getElementById("name").value = "";
+    document.getElementById("message").value = "";
+    selectedRating = 0;
+    document.querySelectorAll(".rating span").forEach(s => s.style.color = "#ccc");
+
+    alert("Thank you for your feedback!");
+}
+
+// Toggle feedback box
+document.getElementById("toggleBtn").onclick = () => {
+    document.getElementById("fbBox").classList.toggle("hidden");
+};
+</script>
+
+</body>
+</html>

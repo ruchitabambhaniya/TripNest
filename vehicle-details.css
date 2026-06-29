@@ -1,0 +1,182 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: #0c2d48;
+    color: white;
+}
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* VEHICLE DETAILS */
+.details-container {
+    width: 85%;
+    margin: 40px auto;
+    display: flex;
+    gap: 30px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.vehicle-img {
+    width: 50%;
+    border-radius: 12px;
+}
+
+.info {
+    width: 50%;
+}
+
+.features li {
+    margin: 5px 0;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0c2d48;
+}
+
+.book-btn {
+    padding: 12px 18px;
+    font-size: 16px;
+    background: #0c2d48;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.book-btn:hover {
+    background: #0a243a;
+}
+
+/* POPUP BOXES */
+.booking-popup,
+.success-popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    justify-content: center;
+    align-items: center;
+}
+
+.booking-box,
+.success-box {
+    background: white;
+    padding: 25px;
+    width: 350px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* SUCCESS BUTTON */
+.ok-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #0c2d48;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+    float: right;
+    cursor: pointer;
+    font-size: 20px;
+}
+/* BOOKING POPUP (same style as vehicle list page) */
+.booking-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.booking-box {
+    background: #d7ebf9;
+    width: 400px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+.booking-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.booking-box label {
+    font-weight: 550;
+    text-align: left;
+    display: block;
+    margin-top: 10px;
+}
+
+.booking-box input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    background: #007bff;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #005fcc;
+}
+
+@keyframes fadeIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

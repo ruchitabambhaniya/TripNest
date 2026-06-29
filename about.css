@@ -1,0 +1,52 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Hero Section */
+.about-hero {
+    background: url("images/about-bg.jpg") center/cover no-repeat;
+    padding: 120px 20px;
+    text-align: center;
+    color: white;
+    background-blend-mode: darken;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.about-hero h1 {
+    font-size: 48px;
+    margin: 0;
+}
+
+.about-hero p {
+    font-size: 20px;
+}
+
+/* Content */
+.about-content {
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h2 {
+    margin-top: 40px;
+    color: #1e4d8e;
+}
+
+ul li {
+    margin-bottom: 10px;
+}
+
+.nav-icon {
+
+    height: 20px;
+    position: absolute;
+    top: 0;
+    right: 0;
+
+
+}

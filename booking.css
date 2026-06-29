@@ -1,0 +1,124 @@
+/* ==== GLOBAL RESET ==== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* ==== FULL SCREEN BACKGROUND ==== */
+body {
+    height: 100vh;
+    background: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=90") no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Dark overlay */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(1px);
+}
+
+/* ==== BOOKING CONTAINER ==== */
+.booking-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* ==== GLASS EFFECT CARD ==== */
+.booking-card {
+    width: 420px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 35px 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.35);
+    text-align: center;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==== HEADING ==== */
+.booking-card h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #faf8f8;
+    font-weight: 600;
+}
+
+/* ==== INPUT GROUP ==== */
+.group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.group label {
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.group input,
+.group select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.25);
+    color: #060505;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.group input:focus,
+.group select:focus {
+    border-color: #00ffb3;
+    background: rgba(255,255,255,0.35);
+}
+
+/* ==== BUTTON ==== */
+.book-btn {
+    width: 100%;
+    padding: 14px;
+    background: #00ffb3;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #000;
+    margin-top: 10px;
+}
+
+.book-btn:hover {
+    background: #00d79c;
+    transform: translateY(-2px);
+}
+
+/* ==== MOBILE RESPONSIVE ==== */
+@media (max-width: 480px) {
+    .booking-card {
+        width: 90%;
+        padding: 25px;
+    }
+    .booking-card h2 {
+        font-size: 24px;
+    }
+}

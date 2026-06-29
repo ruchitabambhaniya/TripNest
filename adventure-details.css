@@ -1,0 +1,133 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f4f9ff;
+}
+
+/* Banner */
+.banner {
+    height: 55vh;
+    background-image: url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=80");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner h1 {
+    font-size: 48px;
+    color: white;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* Page Content */
+.details-container {
+    width: 90%;
+    margin: 40px auto;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #0077ff;
+    margin-bottom: 12px;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ff5500;
+}
+
+/* FAQ */
+details {
+    background: #eef6ff;
+    padding: 10px 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.book-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 20px;
+    border: none;
+    background: #0077ff;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* Booking popup */
+.booking-popup,
+.success-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.booking-box,
+.success-box {
+    background: white;
+    width: 90%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    animation: pop 0.4s ease;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+}
+
+@keyframes pop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.booking-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.booking-box button,
+.success-box button {
+    padding: 12px 25px;
+    background: #0077ff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 20px;
+}

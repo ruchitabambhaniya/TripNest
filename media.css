@@ -1,0 +1,49 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f2f4f8;
+}
+
+.gallery-title {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 38px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.gallery-container {
+    width: 90%;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.photo-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    transition: transform .3s ease;
+}
+
+.photo-card:hover {
+    transform: scale(1.04);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.photo-card p {
+    padding: 12px;
+    font-size: 16px;
+    text-align: center;
+    font-weight: 500;
+    background: #ffffff;
+    color: #333;
+}
